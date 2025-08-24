@@ -21,8 +21,8 @@ class PositionalEncoding(nn.Module):
         self.pos_table = torch.FloatTensor(pos_table).cuda()        # enc_inputs: [seq_len, d_model]
 
     def forward(self, enc_inputs):                                  # enc_inputs: [batch_size, seq_len, d_model]
-        enc_inputs += self.pos_table[:enc_inputs.size(1), :]
-        return self.dropout(enc_inputs.cuda())
+        enc_inputs += self.pos_table[:enc_inputs.size(1), :]        # 此处用了自动广播机制self.pos_table[:enc_inputs.size(1), :]的维度是[seq_len, d_model]，自动广播成[batch_size, seq_len, d_model]
+        return self.dropout(enc_inputs.cuda())                      # self.dropout会随机失活掉d_model这个维度的数据
 
 
 def get_attn_pad_mask(seq_q, seq_k):                                # seq_q: [batch_size, seq_len] ,seq_k: [batch_size, seq_len]
